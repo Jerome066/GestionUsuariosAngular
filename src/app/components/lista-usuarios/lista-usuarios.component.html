@@ -1,0 +1,14 @@
+<h2>Lista de usuarios</h2>
+
+@if (usuarios().length) {
+    <p>Total de usuarios: {{usuarios().length}}</p>
+}
+@for (usuario of usuarios(); track usuario.id) {
+    <div>
+        <h3>{{usuario.nombre}}</h3>
+        <p>{{usuario.correo}}</p>
+    </div>
+}
+@empty{
+    <p>No hay usuarios</p>
+}
