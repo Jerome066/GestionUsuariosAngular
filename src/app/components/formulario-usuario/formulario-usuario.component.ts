@@ -13,6 +13,10 @@ import { UsuarioService } from '../../services/usuario.service';
 
 import { Usuario } from '../../models/usuario.model';
 
+import { FormGroupDirective } from '@angular/forms';
+import { viewChild } from '@angular/core';
+
+
 @Component({
   selector: 'app-formulario-usuario',
   standalone: true,
@@ -29,6 +33,9 @@ import { Usuario } from '../../models/usuario.model';
 })
 
 export class FormularioUsuarioComponent {
+
+  formDirective = viewChild(FormGroupDirective);
+
   private fb = inject(FormBuilder);
   private usuarioService = inject(UsuarioService);
 
@@ -52,7 +59,7 @@ export class FormularioUsuarioComponent {
     effect(() => {
 
       const usuario = this.usuarioEditar();
-
+      this.usuarioActual = usuario;
       if (!usuario) {
         return;
       }
@@ -87,7 +94,13 @@ export class FormularioUsuarioComponent {
       this.usuarioService.agregarUsuario(usuario);
     }
 
-    this.formulario.reset({
+    // this.formulario.reset({
+    //   activo: true
+    // });
+
+    // this.usuarioActual = null;
+
+    this.formDirective()?.resetForm({
       activo: true
     });
 

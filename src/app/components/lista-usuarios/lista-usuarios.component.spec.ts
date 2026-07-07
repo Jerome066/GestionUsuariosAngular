@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ListaUsuariosComponentComponent } from './lista-usuarios.component';
+import { ListaUsuariosComponent } from './lista-usuarios.component';
 
 describe('ListaUsuariosComponentComponent', () => {
-  let component: ListaUsuariosComponentComponent;
-  let fixture: ComponentFixture<ListaUsuariosComponentComponent>;
+  let component: ListaUsuariosComponent;
+  let fixture: ComponentFixture<ListaUsuariosComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ListaUsuariosComponentComponent]
+      imports: [ListaUsuariosComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ListaUsuariosComponentComponent);
+    fixture = TestBed.createComponent(ListaUsuariosComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
