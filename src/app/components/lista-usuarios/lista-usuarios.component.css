@@ -1,0 +1,9 @@
+.mat-mdc-card {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    position: relative;
+    border-style: solid;
+    border-width: 0;
+    background-color: brown;
+}

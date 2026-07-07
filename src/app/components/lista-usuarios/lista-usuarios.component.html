@@ -1,22 +1,25 @@
-<app-formulario-usuario
-    [usuarioEditar]="usuarioSeleccionado()">
+<app-formulario-usuario [usuarioEditar]="usuarioSeleccionado()">
 </app-formulario-usuario>
 
 <hr>
 
 <h2>Lista de Usuarios</h2>
 
+<mat-form-field appearance="outline">
+
+    <mat-label>Buscar usuario</mat-label>
+    <input matInput #busqueda (input)="textoBusqueda.set(busqueda.value)" placeholder="Nombre o correo">
+</mat-form-field>
 @if (usuarios().length > 0) {
 <p>Total de usuarios: {{ usuarios().length }}</p>
 }
 
-@for (usuario of usuarios(); track usuario.id) {
+@for (usuario of usuariosFiltrados(); track usuario.id) {
 
 <app-usuario-card 
-    [usuario]="usuario"
-    (eliminar)="eliminarUsuario($event)"
-    (editar)="editarUsuario($event)"
-    >
+            [usuario]="usuario" 
+            (editar)="editarUsuario($event)" 
+            (eliminar)="eliminarUsuario($event)">
 </app-usuario-card>
 
 }
