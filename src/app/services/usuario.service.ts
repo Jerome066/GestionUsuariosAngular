@@ -27,7 +27,15 @@ export class UsuarioService {
       }));
 
       this.usuarios.set(usuarios);
-      
+
     });
+  }
+
+  eliminarUsuario(id: number): void {
+
+    this.usuarios.update(usuarios =>
+      usuarios.filter(usuario => usuario.id !== id)
+    );
+
   }
 }

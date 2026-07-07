@@ -1,1 +1,38 @@
-<p>usuario-card works!</p>
+<mat-card>
+    <mat-card-header>
+        <mat-card-title>
+            {{usuario().nombre}}
+        </mat-card-title>
+        <mat-card-subtitle>
+            {{usuario().correo}}
+        </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+        <p>
+            Estado:
+            {{ usuario().activo ? 'Activo' : 'Inactivo' }}
+        </p>
+    </mat-card-content>
+
+    <mat-card-actions>
+
+        <button mat-raised-button color="primary">
+
+            <mat-icon>edit</mat-icon>
+
+            Editar
+
+        </button>
+
+        <button mat-raised-button color="warn" (click)="eliminarUsuario()">
+
+            <mat-icon>delete</mat-icon>
+
+            Eliminar
+
+        </button>
+
+    </mat-card-actions>
+
+</mat-card>

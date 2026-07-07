@@ -1,14 +1,20 @@
-<h2>Lista de usuarios</h2>
+<h2>Lista de Usuarios</h2>
 
-@if (usuarios().length) {
-    <p>Total de usuarios: {{usuarios().length}}</p>
+@if (usuarios().length > 0) {
+<p>Total de usuarios: {{ usuarios().length }}</p>
 }
+
 @for (usuario of usuarios(); track usuario.id) {
-    <div>
-        <h3>{{usuario.nombre}}</h3>
-        <p>{{usuario.correo}}</p>
-    </div>
+
+<app-usuario-card 
+    [usuario]="usuario"
+    (eliminar)="eliminarUsuario($event)">
+    >
+</app-usuario-card>
+
 }
-@empty{
-    <p>No hay usuarios</p>
+@empty {
+
+<p>No hay usuarios registrados.</p>
+
 }
