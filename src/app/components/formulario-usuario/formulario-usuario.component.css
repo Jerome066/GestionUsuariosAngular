@@ -1,0 +1,18 @@
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+mat-form-field {
+    width: 100%;
+}
+
+mat-card {
+    max-width: 500px;
+    margin: 20px auto;
+}
+
+button {
+    align-self: flex-start;
+}

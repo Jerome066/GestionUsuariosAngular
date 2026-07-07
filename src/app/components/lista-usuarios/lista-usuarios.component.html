@@ -1,3 +1,9 @@
+<app-formulario-usuario
+    [usuarioEditar]="usuarioSeleccionado()">
+</app-formulario-usuario>
+
+<hr>
+
 <h2>Lista de Usuarios</h2>
 
 @if (usuarios().length > 0) {
@@ -8,7 +14,8 @@
 
 <app-usuario-card 
     [usuario]="usuario"
-    (eliminar)="eliminarUsuario($event)">
+    (eliminar)="eliminarUsuario($event)"
+    (editar)="editarUsuario($event)"
     >
 </app-usuario-card>
 

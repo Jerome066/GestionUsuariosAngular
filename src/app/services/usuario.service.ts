@@ -2,6 +2,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Usuario } from '../models/usuario.model';
 
+
 @Injectable({
   providedIn: 'root'
 })
@@ -35,6 +36,27 @@ export class UsuarioService {
 
     this.usuarios.update(usuarios =>
       usuarios.filter(usuario => usuario.id !== id)
+    );
+
+  }
+
+  agregarUsuario(usuario: Usuario): void {
+
+    this.usuarios.update(usuarios => [
+      ...usuarios,
+      usuario
+    ]);
+
+  }
+
+  actualizarUsuario(usuarioActualizado: Usuario): void {
+
+    this.usuarios.update(usuarios =>
+      usuarios.map(usuario =>
+        usuario.id === usuarioActualizado.id
+          ? usuarioActualizado
+          : usuario
+      )
     );
 
   }

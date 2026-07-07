@@ -27,6 +27,10 @@ export class UsuarioCardComponent {
     this.eliminar.emit(this.usuario().id);
   }
 
+  editarUsuario(): void {
+    this.editar.emit(this.usuario());
+  }
+
 }
 
 
