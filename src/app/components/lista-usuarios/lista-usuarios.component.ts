@@ -19,7 +19,6 @@ import { Usuario } from '../../models/usuario.model';
   styleUrl: './lista-usuarios.component.css'
 })
 export class ListaUsuariosComponent implements OnInit {
-
   usuarioService = inject(UsuarioService);
   usuarios = this.usuarioService.usuarios;
   usuarioSeleccionado = signal<Usuario | null>(null);
