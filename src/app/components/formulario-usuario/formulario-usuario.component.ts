@@ -1,4 +1,4 @@
-import { Component, inject, input, effect } from '@angular/core';
+import { Component, inject, input, effect, output } from '@angular/core';
 
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
@@ -40,6 +40,7 @@ export class FormularioUsuarioComponent {
   private usuarioService = inject(UsuarioService);
 
   usuarioEditar = input<Usuario | null>(null);
+  guardado = output<void>();
 
   usuarioActual: Usuario | null = null;
 
@@ -61,6 +62,9 @@ export class FormularioUsuarioComponent {
       const usuario = this.usuarioEditar();
       this.usuarioActual = usuario;
       if (!usuario) {
+        this.formulario.reset({
+          activo: true
+        });
         return;
       }
 
@@ -105,6 +109,7 @@ export class FormularioUsuarioComponent {
     });
 
     this.usuarioActual = null;
+    this.guardado.emit();
   }
 
 

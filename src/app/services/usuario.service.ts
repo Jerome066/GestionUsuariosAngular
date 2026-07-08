@@ -10,6 +10,8 @@ export class UsuarioService {
   private http = inject(HttpClient);
   private api = 'https://jsonplaceholder.typicode.com/users';
 
+  loading = signal(false);
+
   usuarios = signal<Usuario[]>([]);
 
 
@@ -17,19 +19,36 @@ export class UsuarioService {
 
   }
 
-  obtenerUsuarios() {
-    this.http.get<any[]>(this.api).subscribe(datos => {
+  obtenerUsuarios(): void {
+    this.loading.set(true);
 
-      const usuarios = datos.map(usuario => ({
-        id: usuario.id,
-        nombre: usuario.name,
-        correo: usuario.email,
-        activo: true
-      }));
+    this.http.get<any[]>(this.api)
+      .subscribe({
 
-      this.usuarios.set(usuarios);
+        next: datos => {
 
-    });
+          const usuarios = datos.map(usuario => ({
+            id: usuario.id,
+            nombre: usuario.name,
+            correo: usuario.email,
+            activo: true
+          }));
+
+          this.usuarios.set(usuarios);
+
+          this.loading.set(false);
+
+        },
+
+        error: error => {
+
+          console.error(error);
+
+          this.loading.set(false);
+
+        }
+
+      });
   }
 
   eliminarUsuario(id: number): void {

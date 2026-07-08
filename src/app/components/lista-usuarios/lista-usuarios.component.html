@@ -1,30 +1,42 @@
-<app-formulario-usuario [usuarioEditar]="usuarioSeleccionado()">
-</app-formulario-usuario>
-
-<hr>
-
 <h2>Lista de Usuarios</h2>
 
-<mat-form-field appearance="outline">
+<div class="barra-acciones">
+    <mat-form-field appearance="outline">
 
-    <mat-label>Buscar usuario</mat-label>
-    <input matInput #busqueda (input)="textoBusqueda.set(busqueda.value)" placeholder="Nombre o correo">
-</mat-form-field>
-@if (usuarios().length > 0) {
-<p>Total de usuarios: {{ usuarios().length }}</p>
+        <mat-label>Buscar usuario</mat-label>
+        <input matInput #busqueda (input)="textoBusqueda.set(busqueda.value)" placeholder="Nombre o correo">
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="button" (click)="nuevoUsuario()">
+        <mat-icon>person_add</mat-icon>
+        Nuevo usuario
+    </button>
+</div>
+
+@if (mostrarFormulario()) {
+
+<app-formulario-usuario [usuarioEditar]="usuarioSeleccionado()" (guardado)="cerrarFormulario()">
+</app-formulario-usuario>
+
 }
 
-@for (usuario of usuariosFiltrados(); track usuario.id) {
+@if (usuarioService.loading()) {
 
-<app-usuario-card 
-            [usuario]="usuario" 
-            (editar)="editarUsuario($event)" 
-            (eliminar)="eliminarUsuario($event)">
-</app-usuario-card>
+<mat-progress-bar mode="indeterminate"></mat-progress-bar>
 
-}
-@empty {
+} @else {
+<div class="form-flex">
+    @for (usuario of usuariosFiltrados(); track usuario.id) {
 
-<p>No hay usuarios registrados.</p>
+    <div class="campo">
+        <app-usuario-card [usuario]="usuario" (editar)="editarUsuario($event)" (eliminar)="eliminarUsuario($event)">
+        </app-usuario-card>
+    </div>
+    }
+    @empty {
 
+    <p>No hay usuarios registrados.</p>
+
+    }
+</div>
 }
